@@ -1,0 +1,47 @@
+---
+import HeaderContactForm from "../components/HeaderContactForm.astro";
+import ContactFormNetlify from "../components/ContactFormNetlify.astro";
+import Footer from "../components/Footer.astro";
+const siteKey = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY;
+export const title = "contact";
+export const description = "Contact Us - OSCAR";
+---
+
+<HeaderContactForm />
+
+<section class="section-hero">
+  <div class="container">
+    <div class="text-center">
+      <h1 class="hero-title">Contact Us</h1>
+      <p class="hero-subtitle">
+        Open Source Tools for Climate Adaptation &amp; Resilience
+      </p>
+      <p class="text-large mb-5">
+        Have questions about OSCAR? We would love to hear from you.
+        Send us a message and we&#x27;ll respond as soon as possible.
+      </p>
+    </div>
+  </div>
+</section>
+
+<ContactFormNetlify />
+
+<section class="section">
+  <div class="container">
+    <div class="container-narrow">
+      <div class="text-center">
+        <h2 class="section-title">Partnership Inquiries</h2>
+        <p class="text-large mb-5">
+          We welcome partnership opportunities. Please provide details
+          about your organization and proposed collaboration in your
+          message.
+        </p>
+        <a href="#contact-form" class="btn btn-primary btn-lg">
+          Partnership Inquiries
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<Footer />

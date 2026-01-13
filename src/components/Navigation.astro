@@ -1,0 +1,147 @@
+---
+
+---
+
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-content">
+      <a class="navbar-logo" href="/"
+        ><img
+          alt="OSCAR Logo"
+          loading="lazy"
+          width="120"
+          height="60"
+          decoding="async"
+          data-nimg="1"
+          class="navbar-brand-logo"
+          style="color:transparent"
+          src="/images/oscar_logo_320w.webp"
+        /></a
+      >
+      <div class="navbar-nav">
+        <div class="navbar-item">
+          <a class="navbar-link" href="/about">About</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-dropdown-item" href="/about/vision-goals"
+              >Vision and Goals</a
+            ><a class="navbar-dropdown-item" href="/about/problem">Problem</a><a
+              class="navbar-dropdown-item"
+              href="/about/solution">Solution</a
+            ><a class="navbar-dropdown-item" href="/about/theory-of-change"
+              >Theory of Change</a
+            ><a class="navbar-dropdown-item" href="/about/open-source"
+              >About Open Source</a
+            ><a class="navbar-dropdown-item" href="/about/partners">Partners</a
+            ><a class="navbar-dropdown-item" href="/about/team">Team</a>
+          </div>
+        </div>
+        <div class="navbar-item">
+          <a class="navbar-link" href="/platform">Platform &amp; Tools</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-dropdown-item" href="/platform/chatar">Chat-AR</a
+            ><a class="navbar-dropdown-item" href="/platform/physical-risk"
+              >Physical Risk Tool</a
+            ><a class="navbar-dropdown-item" href="/platform/simulation"
+              >Simulation &amp; Optimization</a
+            ><a class="navbar-dropdown-item" href="/platform/data-hub"
+              >Data Hub</a>
+          </div>
+        </div>
+        <div class="navbar-item">
+          <a class="navbar-link" href="/learn-more">Learn More</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-dropdown-item" href="/learn-more/ar-resources"
+              >A/R Resources</a
+            ><a class="navbar-dropdown-item" href="/learn-more/github"
+              >GitHub Repositories</a
+            ><a class="navbar-dropdown-item" href="/learn-more/events"
+              >Events</a>
+          </div>
+        </div>
+        <div class="navbar-cta">
+          <a class="btn btn-primary" href="/donate">Donate</a>
+        </div>
+      </div><button
+        class="navbar-mobile-toggle"
+        aria-label="Toggle navigation menu"
+        ><svg
+          class="w-6 h-6"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg></button
+      >
+    </div>
+    <div class="navbar-mobile-menu">
+      <div class="navbar-mobile-content">
+        <div class="navbar-mobile-item">
+          <a class="navbar-mobile-link" href="/about">About</a>
+          <div class="navbar-mobile-submenu">
+            <a class="navbar-mobile-submenu-item" href="/about/vision-goals"
+              >Vision and Goals</a
+            ><a class="navbar-mobile-submenu-item" href="/about/problem"
+              >Problem</a
+            ><a class="navbar-mobile-submenu-item" href="/about/solution"
+              >Solution</a
+            ><a
+              class="navbar-mobile-submenu-item"
+              href="/about/theory-of-change">Theory of Change</a
+            ><a class="navbar-mobile-submenu-item" href="/about/open-source"
+              >About Open Source</a
+            ><a class="navbar-mobile-submenu-item" href="/about/partners"
+              >Partners</a
+            ><a class="navbar-mobile-submenu-item" href="/about/team">Team</a>
+          </div>
+        </div>
+        <div class="navbar-mobile-item">
+          <a class="navbar-mobile-link" href="/platform">Platform &amp; Tools</a
+          >
+          <div class="navbar-mobile-submenu">
+            <a class="navbar-mobile-submenu-item" href="/platform/chatar"
+              >Chat-AR</a
+            ><a
+              class="navbar-mobile-submenu-item"
+              href="/platform/physical-risk">Physical Risk Tool</a
+            ><a class="navbar-mobile-submenu-item" href="/platform/simulation"
+              >Simulation &amp; Optimization</a
+            ><a class="navbar-mobile-submenu-item" href="/platform/data-hub"
+              >Data Hub</a>
+          </div>
+        </div>
+        <div class="navbar-mobile-item">
+          <a class="navbar-mobile-link" href="/learn-more">Learn More</a>
+          <div class="navbar-mobile-submenu">
+            <a
+              class="navbar-mobile-submenu-item"
+              href="/learn-more/ar-resources">A/R Resources</a
+            ><a class="navbar-mobile-submenu-item" href="/learn-more/github"
+              >GitHub Repositories</a
+            ><a class="navbar-mobile-submenu-item" href="/learn-more/events"
+              >Events</a>
+          </div>
+        </div>
+        <div class="navbar-mobile-cta">
+          <a class="btn btn-primary w-full text-center" href="/donate"
+            >Donate</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const toggle = document.querySelector('.navbar-mobile-toggle');
+    const menu = document.querySelector('.navbar-mobile-menu');
+    if (toggle && menu) {
+      toggle.addEventListener('click', function () {
+        menu.classList.toggle('open');
+      });
+    }
+  });
+</script>

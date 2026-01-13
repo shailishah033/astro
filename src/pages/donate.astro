@@ -1,0 +1,40 @@
+---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+export const title = "donate";
+export const description =
+    "Donate - Support OSCAR | Open Source Tools for Climate Adaptation &amp; Resilience";
+---
+
+<Header />
+<section class="section-hero">
+    <div class="container">
+        <div class="text-center">
+            <h1 class="hero-title">Support OSCAR</h1><p class="hero-subtitle">
+                Open Source Tools for Climate Adaptation &amp; Resilience
+            </p><p class="text-large mb-5">
+                Your financial support for OSCAR will help protect the lives and
+                livelihoods of millions of people, advance social justice, and
+                preserve millions of hectares of threatened habitat and their
+                biodiversity.
+            </p>
+        </div>
+    </div>
+</section><section id="donate-form" class="section">
+    <div class="container">
+        <div class="container-narrow">
+            <iframe
+                src="https://give.donationpay.org/windward-fund/OSCAR"
+                id="donationpay_pm_form"
+                style="border:0px;width:100%;height:100%;min-height:1437px"
+                name="Donations"
+                scrolling="yes"
+                frameborder="0"
+                marginheight="0"
+                marginwidth="0"
+                allowfullscreen=""
+                title="OSCAR Donation Form"></iframe>
+        </div>
+    </div>
+</section>
+<Footer />

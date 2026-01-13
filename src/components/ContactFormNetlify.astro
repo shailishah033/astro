@@ -1,0 +1,150 @@
+---
+const siteKey = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY;
+---
+<section id="contact-form" class="section section-alt">
+  <div class="container">
+    <div class="container-narrow">
+      <h2 class="section-title">Send us a Message</h2>
+      <div class="contact-form-container">
+        <form class="contact-form" id="contact-form" name="contact" method="POST" action="/api/contact" data-netlify="true" >
+          <input type="hidden" name="form-name" value="contact" />
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName" class="form-label">First Name</label>
+              <input
+                type="text"
+                id="firstName"
+                class="form-input"
+                placeholder="Enter your first name"
+                required
+                name="firstName"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="lastName" class="form-label">Last Name</label>
+              <input
+                type="text"
+                id="lastName"
+                class="form-input"
+                placeholder="Enter your last name"
+                required
+                name="lastName"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              class="form-input"
+              placeholder="your.email@example.com"
+              required
+              name="email"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="organization" class="form-label">Organization</label>
+            <input
+              type="text"
+              id="organization"
+              class="form-input"
+              placeholder="Your organization (optional)"
+              name="organization"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="subject" class="form-label">Subject</label>
+            <select
+              id="subject"
+              name="subject"
+              class="form-select"
+              required
+            >
+              <option value="" selected>Select a subject</option>
+              <option value="general">General Inquiry</option>
+              <option value="technical">Technical Support</option>
+              <option value="partnership">Partnership Opportunity</option>
+              <option value="media">Media Inquiry</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message" class="form-label">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="6"
+              class="form-textarea"
+              placeholder="Tell us how we can help you..."
+              required
+            ></textarea>
+          </div>
+           <!-- reCAPTCHA widget -->
+          <!-- Hidden input where we’ll place the v3 token -->
+        <input type="hidden" name="recaptcha_token" id="recaptcha_token" />
+
+        <input type="text" name="website" style="display:none">
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg">
+              Send Message
+            </button>
+          </div>
+          <div id="result" class="form-result"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- reCAPTCHA v3 script -->
+<script
+  src="https://www.google.com/recaptcha/api.js?render=6Ld7BxYsAAAAAKGEFOs0EEpVSMjz3sUcGipBW7vd"
+  defer
+></script>
+<script is:inline>
+  const form = document.getElementById("contact-form");
+  const tokenInput = document.getElementById("recaptcha_token");
+  
+  if (form && tokenInput) {
+    // Define the handler separately so we can remove it
+    const submitHandler = function (e) {
+      // If reCAPTCHA is not loaded for some reason, don't block submission.
+      if (typeof grecaptcha === "undefined") {
+        console.warn("reCAPTCHA not loaded; submitting without token.");
+        return; // no preventDefault → normal form POST happens
+      }
+
+      // At this point we *can* safely prevent the default and wait for the token
+      e.preventDefault();
+
+      grecaptcha.ready(function () {
+        grecaptcha.execute("6Ld7BxYsAAAAAKGEFOs0EEpVSMjz3sUcGipBW7vd", { action: "contact" }).then(function (token) {
+          tokenInput.value = token;
+          // Remove the event listener before submitting to prevent infinite loop
+          form.removeEventListener("submit", submitHandler);
+          try {
+            if (typeof form.requestSubmit === 'function') {
+              form.requestSubmit();
+            } else {
+              // Fallback: dispatch a submit event
+              const event = new Event('submit', { bubbles: true, cancelable: true });
+              form.dispatchEvent(event);
+            }
+          } catch (err) {
+            console.error('Form submission failed:', err);
+          }
+        });
+      });
+    };
+    form.addEventListener("submit", submitHandler);
+  } else {
+    console.error("Contact form or token input not found.");
+  }
+</script>

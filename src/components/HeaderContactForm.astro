@@ -1,0 +1,24 @@
+---
+import SiteHeader from "../components/SiteHeader.astro";
+import Navigation from "../components/Navigation.astro";
+// Forward all props
+const { title, description } = Astro.props;
+const siteKey = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY;
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/logo-brand.png" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
+   
+  </head>
+  <body>
+    <Navigation />
+    <SiteHeader {title} {description} />
+    <main>
+      <slot />
